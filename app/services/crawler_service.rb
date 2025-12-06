@@ -19,11 +19,6 @@ class CrawlerService
 
       quotes << { quote: quote_text, author: author, author_about: author_about, tags: quote_tags }
     end
-
-    puts "------------------------------------------------------------"
-    puts quotes.inspect
-    puts "------------------------------------------------------------"
-
     quotes
   end
 end

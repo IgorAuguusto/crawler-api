@@ -1,6 +1,13 @@
 class TagService
-  def quotes_id_by_tag(tag)
+  
+  def getTag(tag)
+    Tag.where(name: tag).first
+  end
+
+  def mark_tag_as_searched(tag)
     tag_record = Tag.where(name: tag).first
-    tag_record ? tag_record.quote_ids : [] 
+    return unless tag_record
+
+    tag_record.update(is_searched: true)
   end
 end
