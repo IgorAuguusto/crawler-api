@@ -1,6 +1,6 @@
 class TagService
   def get_tag(tag_name)
-    Tag.where(name: tag_name).first
+    Tag.find_by(name: tag_name) rescue nil
   end
 
   def find_or_create(tag_name)
