@@ -4,69 +4,38 @@ class QuotesController < ApplicationController
     quote_service = QuoteService.new
     crawler_service = CrawlerService.new
 
-    tag = tag_service.getTag(params[:tag])
+    tag_name = params[:tag]
+    tag = tag_service.get_tag(tag_name)
 
-    # 1) TAG AINDA NÃO EXISTE NO BANCO
-    if tag.nil?
-      quotes_data = crawler_service.fetch_quotes(params[:tag])
+    case tag_service.tag_status(tag_name)
 
-      if quotes_data.empty?
-        return render json: { message: "No quotes found for tag #{params[:tag]}" }, status: :not_found
-      end
+    when :new
+      quotes_data = crawler_service.fetch_quotes(tag_name)
 
-      new_tag = Tag.create(name: params[:tag])
+      return render json: { message: "No quotes found for tag #{tag_name}" }, status: :not_found if quotes_data.empty?
 
-      @quotes = quotes_data.map do |q_data|
-        tags = q_data[:tags].map { |t| Tag.find_or_create_by(name: t) }
-        Quote.create(
-          quote: q_data[:quote],
-          author: q_data[:author],
-          author_about: q_data[:author_about],
-          tags: tags
-        )
-      end
+      tag_service.find_or_create(tag_name)
+      @quotes = quote_service.persist_new_quotes(quotes_data)
 
-      tag_service.mark_tag_as_searched(params[:tag])
-      return render json: @quotes
+      tag_service.mark_as_searched(tag_name)
+
+      return render json: { quotes: ActiveModelSerializers::SerializableResource.new(@quotes) }
+
+    when :not_searched
+      new_quotes = crawler_service.fetch_quotes(tag_name)
+      old_quotes = quote_service.get_quotes_by_tag(tag.id)
+
+      to_persist = quote_service.filter_new_quotes(new_quotes, old_quotes)
+
+      quote_service.persist_new_quotes(to_persist)
+      tag_service.mark_as_searched(tag_name)
+
+      @quotes = quote_service.get_quotes_by_tag(tag.id)
+      return render json: { quotes: ActiveModelSerializers::SerializableResource.new(@quotes) }
+
+    when :searched
+      @quotes = quote_service.get_quotes_by_tag(tag.id)
+      return render json: { quotes: ActiveModelSerializers::SerializableResource.new(@quotes) }
     end
-
-  # 2) TAG EXISTE, MAS AINDA NÃO FOI "SEARCHED"
-  if !tag.is_searched
-    new_quotes = crawler_service.fetch_quotes(params[:tag])
-    old_quotes = quote_service.get_quotes_by_tag(tag.id)
-
-    existing_texts = old_quotes.map(&:quote)
-
-    quotes_to_persist = new_quotes.reject do |q|
-      existing_texts.include?(q[:quote])
-    end
-
-    created_quotes = quotes_to_persist.map do |q_data|
-      tags = q_data[:tags].map { |t| Tag.find_or_create_by(name: t) }
-
-      Quote.create(
-        quote: q_data[:quote],
-        author: q_data[:author],
-        author_about: q_data[:author_about],
-        tags: tags
-      )
-    end
-
-    tag_service.mark_tag_as_searched(params[:tag])
-
-    @quotes = quote_service.get_quotes_by_tag(tag.id)
-    return render json: @quotes
-  end
-
-
-    # 3) TAG EXISTE E JÁ FOI PESQUISADA
-    @quotes = quote_service.get_quotes_by_tag(tag.id)
-    render json: @quotes
-  end
-
-  private
-
-  def quote_params
-    params.require(:quote).permit(:quote, :author, :author_about, tag_ids: [])
   end
 end
