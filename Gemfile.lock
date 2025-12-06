@@ -301,6 +301,7 @@ DEPENDENCIES
   debug
   kamal
   mongoid
+  nokogiri (~> 1.6, >= 1.6.8)
   puma (>= 5.0)
   rails (~> 8.0.4)
   rubocop-rails-omakase
