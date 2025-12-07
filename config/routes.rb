@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   get "quotes/:tag", to: "quotes#show_by_tag"
-  #resources :quotes
+  post "auth", to: "auth#create"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
