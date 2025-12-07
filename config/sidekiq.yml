@@ -1,0 +1,4 @@
+:concurrency: 1 # Number of threads
+:queues:
+  - default
+  - cron
