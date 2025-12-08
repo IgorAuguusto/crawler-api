@@ -78,7 +78,8 @@ curl "http://localhost:3000/quotes/inspirational" \
 
 - Arquitetura orientada a serviços
   - `CrawlerService`: responsável por obter e filtrar citações do site alvo usando `nokogiri` + `open-uri`.
-  - `QuoteService` e `TagService`: concentram a lógica de persistência, busca e marcação de status da tag, mantendo os controllers enxutos.
+  - `QuoteFetchingService`: orquestra o fluxo de busca (verificando status da tag) e delega a persistência para os models.
+  - Lógica de domínio (persistência, busca, status) movida para os models `Quote` e `Tag` para manter serviços e controllers mais limpos.
 
 - Persistência em MongoDB (via `mongoid`)
   - Modelos `Quote` e `Tag` com relacionamento `has_and_belongs_to_many` para flexibilidade entre citações e múltiplas tags.
