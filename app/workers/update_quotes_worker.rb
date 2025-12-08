@@ -2,28 +2,20 @@ class UpdateQuotesWorker
   include Sidekiq::Worker
 
   def perform
-    tag_service = TagService.new
-    quote_service = QuoteService.new
-    crawler_service = CrawlerService.new
+    crawler = CrawlerService.new
 
     Tag.all.each do |tag|
-  
-      new_quotes_data = crawler_service.fetch_quotes(tag.name)
+      next if Tag.status_for(tag.name) == :not_searched
+      incoming_data = crawler.fetch_quotes(tag.name)
 
-      next if new_quotes_data.empty?
+      existing = tag.quotes.to_a
+      existing_texts = existing.map(&:quote)
 
-      old_quotes = quote_service.get_quotes_by_tag(tag.id)
-      existing_texts = old_quotes.map(&:quote)
-      
-      quotes_to_persist = new_quotes_data.reject do |q|
+      new_only = incoming_data.reject do |q|
         existing_texts.include?(q[:quote])
       end
 
-      quotes_to_persist.each do |q_data|
-        quote_service.create_quote_with_tags(q_data)
-      end
-
-      tag.update(is_searched: true)
+      Quote.persist_many(new_only)
     end
   end
 end
