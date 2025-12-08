@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   get "quotes/:tag", to: "quotes#show_by_tag"
   post "auth", to: "auth#create"
+  match "*unmatched", to: "application#route_not_found", via: :all
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
