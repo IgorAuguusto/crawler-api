@@ -1,5 +1,5 @@
 update_quotes_twice_a_day:
-  cron: "* */12 * * *"
+  cron: "0 */12 * * *"
   class: "UpdateQuotesWorker"
   queue: "cron"
   description: "Update quotes every 12 hours"
