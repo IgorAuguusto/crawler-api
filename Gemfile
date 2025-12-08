@@ -26,11 +26,11 @@ gem "thruster", require: false
 
 # My gems
 gem "mongoid"
-gem 'nokogiri', '~> 1.6', '>= 1.6.8'
-gem 'active_model_serializers'
-gem 'sidekiq'
-gem 'sidekiq-cron'
-gem 'jwt'
+gem "nokogiri", "~> 1.6", ">= 1.6.8"
+gem "active_model_serializers"
+gem "sidekiq"
+gem "sidekiq-cron"
+gem "jwt"
 
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin Ajax possible
 # gem "rack-cors"

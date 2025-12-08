@@ -15,9 +15,9 @@ class QuotesController < ApplicationController
     authenticate_or_request_with_http_token do |token, options|
       JwtService.decode(token)
     rescue JWT::ExpiredSignature
-      render json: { error: 'Expired token' }, status: :unauthorized
+      render json: { error: "Expired token" }, status: :unauthorized
     rescue JWT::DecodeError
-      render json: { error: 'Invalid token' }, status: :unauthorized
+      render json: { error: "Invalid token" }, status: :unauthorized
     end
   end
 end

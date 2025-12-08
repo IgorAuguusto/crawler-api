@@ -10,6 +10,6 @@ namespace :dev do
     end
 
     puts "Initializer Rails..."
-    exec("rails s")  
+    exec("rails s")
   end
 end

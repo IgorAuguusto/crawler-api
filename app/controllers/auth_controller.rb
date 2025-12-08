@@ -5,4 +5,3 @@ class AuthController < ApplicationController
     render json: { token: token }
   end
 end
-

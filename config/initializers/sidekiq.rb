@@ -1,5 +1,5 @@
-require 'sidekiq'
-require 'sidekiq-cron'
+require "sidekiq"
+require "sidekiq-cron"
 
 schedule_file = Rails.root.join("config/sidekiq_cron.yml")
 
