@@ -1,4 +1,3 @@
-# app/controllers/auth_controller.rb
 class AuthController < ApplicationController
   def create
     name = params[:name]
@@ -6,3 +5,4 @@ class AuthController < ApplicationController
     render json: { token: token }
   end
 end
+
