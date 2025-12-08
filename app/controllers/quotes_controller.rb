@@ -1,6 +1,6 @@
 class QuotesController < ApplicationController
   include ActionController::HttpAuthentication::Token::ControllerMethods
-  # before_action :authenticate
+  before_action :authenticate
 
   def show_by_tag
     service = QuoteFetchingService.new(params[:tag])
