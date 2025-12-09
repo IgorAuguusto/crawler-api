@@ -68,7 +68,7 @@ curl "http://localhost:3000/quotes/inspirational" \
     - Retorna diretamente as citações persistidas, sem novo crawl.
 
 - Atualizações periódicas
-  - `UpdateQuotesWorker` (Sidekiq) percorre todas as tags e tenta buscar novas citações.
+  - `UpdateQuotesJob` (Sidekiq) percorre todas as tags e tenta buscar novas citações.
   - Agendamento via `sidekiq-cron` em `config/sidekiq_cron.yml` (a cada 12 horas, timezone `America/Sao_Paulo`).
 
 - Serialização
