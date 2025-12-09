@@ -1,6 +1,6 @@
 update_quotes_twice_a_day:
   cron: "0 */12 * * *"
-  class: "UpdateQuotesWorker"
+  class: "UpdateQuotesJob"
   queue: "cron"
   description: "Update quotes every 12 hours"
   timezone: "America/Sao_Paulo"

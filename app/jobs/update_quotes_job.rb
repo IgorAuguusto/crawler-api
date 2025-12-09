@@ -1,8 +1,10 @@
-class UpdateQuotesWorker
-  include Sidekiq::Worker
+class UpdateQuotesJob
+  include Sidekiq::Job
 
   def perform
     crawler = CrawlerService.new
+
+    Rails.logger.info "Executing UpdateQuotesJob..."
 
     Tag.all.each do |tag|
       next if Tag.status_for(tag.name) == :not_searched
@@ -17,5 +19,7 @@ class UpdateQuotesWorker
 
       Quote.persist_many(new_only)
     end
+
+    Rails.logger.info "UpdateQuotesJob completed."
   end
 end
