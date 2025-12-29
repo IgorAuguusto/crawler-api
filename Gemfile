@@ -26,7 +26,7 @@ gem "thruster", require: false
 
 # My gems
 gem "mongoid"
-gem "nokogiri", "~> 1.6", ">= 1.6.8"
+gem "nokogiri", "~> 1.19"
 gem "active_model_serializers"
 gem "sidekiq"
 gem "sidekiq-cron"
